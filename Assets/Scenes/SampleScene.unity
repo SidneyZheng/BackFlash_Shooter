@@ -596,7 +596,7 @@ MonoBehaviour:
   sensMouse: 100
   xRotation: 0
   yRotation: 0
-  orientation: {fileID: 0}
+  playerCamera: {fileID: 963194228}
 --- !u!54 &932065370
 Rigidbody:
   m_ObjectHideFlags: 0

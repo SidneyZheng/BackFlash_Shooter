@@ -11,11 +11,16 @@ public class CameraMove : MonoBehaviour
 
     public Transform playerCamera;
 
+    private Rigidbody rb;
+    private Vector3 moveDirection;
+
     // Start is called before the first frame update
     void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+
+        rb = GetComponent<Rigidbody>();
     }
 
     // Update is called once per frame
@@ -34,33 +39,49 @@ public class CameraMove : MonoBehaviour
 
 
         //rotate camera
-        transform.rotation = Quaternion.Euler(0, yRotation, 0);
+        //transform.rotation = Quaternion.Euler(0, yRotation, 0);   Rigid Body Rotation Merged into Fixed
 
         playerCamera.localRotation = Quaternion.Euler(xRotation, 0, 0);
         //orientation.rotation = Quaternion.Euler(0, yRotation, 0);
 
 
         //--------KEYBOARD-------//
-        Vector3 forward = transform.forward;
-        Vector3 right = transform.right;
-        Vector3 moveDirection = Vector3.zero;
+        Quaternion rotation = Quaternion.Euler(0, yRotation, 0);
+
+        Vector3 forward = rotation * Vector3.forward;
+        Vector3 right = rotation * Vector3.right;
+        moveDirection = Vector3.zero;
         //forward.y = 0;
         //forward.Normalize();
 
 
-        if (Input.GetKey(KeyCode.W))
+        if (IsMoveKeyHeld(KeyCode.W))
             moveDirection += forward;
-        if (Input.GetKey(KeyCode.S))
+        if (IsMoveKeyHeld(KeyCode.S))
             moveDirection -= forward;
-        if (Input.GetKey(KeyCode.A))
+        if (IsMoveKeyHeld(KeyCode.A))
             moveDirection -= right;
-        if (Input.GetKey(KeyCode.D))
+        if (IsMoveKeyHeld(KeyCode.D))
             moveDirection += right;
 
         moveDirection.Normalize();
-        transform.position += moveDirection * cameraSpeed * Time.deltaTime;
+        //transform.position += moveDirection * cameraSpeed * Time.deltaTime; |intended to replace the position rather than move it, so delete it.
 
 
 
+    }
+
+    protected virtual bool IsMoveKeyHeld(KeyCode key)
+    {
+        return Input.GetKey(key);
+    }
+
+    void FixedUpdate()
+    {
+        Vector3 targetVelocity = moveDirection * cameraSpeed;
+        targetVelocity.y = rb.velocity.y;
+        rb.velocity = targetVelocity;
+
+        rb.MoveRotation(Quaternion.Euler(0, yRotation, 0));
     }
 }

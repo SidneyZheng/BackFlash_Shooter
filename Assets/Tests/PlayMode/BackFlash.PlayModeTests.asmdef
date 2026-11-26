@@ -1,0 +1,6 @@
+{
+    "name": "BackFlash.PlayModeTests",
+    "references": ["BackFlash.Runtime"],
+    "optionalUnityReferences": ["TestAssemblies"],
+    "autoReferenced": false
+}

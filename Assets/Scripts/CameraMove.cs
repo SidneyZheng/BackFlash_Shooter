@@ -13,18 +13,22 @@ public class CameraMove : MonoBehaviour
 
     private Rigidbody rb;
     private Vector3 moveDirection;
+    private float backFlashHorizontalSensitivity;
 #if UNITY_EDITOR
     [SerializeField] private bool useValorant;
+    [SerializeField] private bool usingRawMouse;
     [SerializeField] private float valorantSensitivity;
     [SerializeField] private long receivedRawMouseX;
     [SerializeField] private long appliedRawMouseX;
+    [SerializeField] private long receivedRawMouseY;
+    [SerializeField] private long appliedRawMouseY;
 #else
     private bool useValorant;
+    private bool usingRawMouse;
     private float valorantSensitivity;
 #endif
     private bool started;
-    private float rawInputMissingSince = -1f;
-    private float bufferedLegacyMouseX;
+    private bool discardNextMouseSample;
 
     // Start is called before the first frame update
     void Start()
@@ -33,10 +37,13 @@ public class CameraMove : MonoBehaviour
         Cursor.visible = false;
 
         rb = GetComponent<Rigidbody>();
-        sensMouse = PlayerPrefs.GetFloat("MouseSensitivity", sensMouse);
+        sensMouse = PlayerPrefs.GetFloat(BackFlashHorizontalSensitivity.LegacyKey, sensMouse);
+        backFlashHorizontalSensitivity = BackFlashHorizontalSensitivity.Read(sensMouse);
 #if UNITY_EDITOR
         receivedRawMouseX = 0;
         appliedRawMouseX = 0;
+        receivedRawMouseY = 0;
+        appliedRawMouseY = 0;
 #endif
         valorantSensitivity = Mathf.Clamp(
             PlayerPrefs.GetFloat(ValorantSensitivity.ValueKey, ValorantSensitivity.Default),
@@ -53,66 +60,78 @@ public class CameraMove : MonoBehaviour
 
     private void OnDisable()
     {
-        if (useValorant)
+        if (usingRawMouse)
             WindowsRawMouse.Stop();
-        useValorant = false;
+        usingRawMouse = false;
+    }
+
+    private void OnApplicationFocus(bool focused)
+    {
+        if (!focused)
+            discardNextMouseSample = true;
     }
 
     private void StartMouseInput()
     {
-        rawInputMissingSince = -1f;
-        bufferedLegacyMouseX = 0f;
-        if (PlayerPrefs.GetInt(ValorantSensitivity.ProfileKey) != ValorantSensitivity.ProfileIndex)
-            return;
-
-        useValorant = WindowsRawMouse.TryStart();
-        if (!useValorant)
-            Debug.LogWarning("VALORANT raw mouse input is unavailable. Using BackFlash Shooter sensitivity.", this);
+        useValorant = PlayerPrefs.GetInt(ValorantSensitivity.ProfileKey) == ValorantSensitivity.ProfileIndex;
+        usingRawMouse = WindowsRawMouse.TryStart();
+        if (!usingRawMouse && WindowsRawMouse.IsSupported)
+            Debug.LogWarning("Raw mouse input is unavailable. Using the BackFlash Shooter mouse axes.", this);
     }
 
-    private float ReadHorizontalRotation()
+    protected virtual bool MouseLookFocused => Application.isFocused;
+    protected virtual bool MouseLookCursorLocked => Cursor.lockState == CursorLockMode.Locked;
+    protected virtual float ReadLegacyHorizontalAxis() => Input.GetAxisRaw("Mouse X");
+    protected virtual float ReadLegacyVerticalAxis() => Input.GetAxisRaw("Mouse Y");
+
+    private Vector2 ReadMouseRotation()
     {
-        float legacyMouseX = Input.GetAxisRaw("Mouse X") * (1f / 60f) * sensMouse;
-        if (!useValorant)
-            return legacyMouseX;
+        bool canLook = MouseLookFocused && MouseLookCursorLocked;
+        if (!canLook)
+            discardNextMouseSample = true;
 
-        int counts = WindowsRawMouse.TakeHorizontalCounts();
+        int horizontal = 0;
+        int vertical = 0;
+        if (usingRawMouse)
+        {
+            if (!WindowsRawMouse.TryTakeCounts(out horizontal, out vertical))
+            {
+                WindowsRawMouse.Stop();
+                usingRawMouse = false;
+                Debug.LogWarning("Raw mouse receiver stopped. Using the BackFlash Shooter mouse axes.", this);
+                return Vector2.zero;
+            }
 #if UNITY_EDITOR
-        receivedRawMouseX += counts;
+            receivedRawMouseX += horizontal;
+            receivedRawMouseY += vertical;
 #endif
-        if (!Application.isFocused || Cursor.lockState != CursorLockMode.Locked)
-        {
-            rawInputMissingSince = -1f;
-            bufferedLegacyMouseX = 0f;
-            return 0f;
         }
 
-        if (counts != 0)
+        if (!canLook)
+            return Vector2.zero;
+
+        // Input may have accumulated while Unity was not updating.
+        if (discardNextMouseSample)
         {
-            rawInputMissingSince = -1f;
-            bufferedLegacyMouseX = 0f;
+            discardNextMouseSample = false;
+            return Vector2.zero;
+        }
+
+        if (!usingRawMouse)
+            return new Vector2(
+                BackFlashHorizontalSensitivity.FromLegacyAxis(ReadLegacyHorizontalAxis(), backFlashHorizontalSensitivity),
+                BackFlashHorizontalSensitivity.FromLegacyAxis(ReadLegacyVerticalAxis(), sensMouse));
+
 #if UNITY_EDITOR
-            appliedRawMouseX += counts;
+        appliedRawMouseX += horizontal;
+        appliedRawMouseY += vertical;
 #endif
-            return ValorantSensitivity.HorizontalDegrees(counts, valorantSensitivity);
-        }
-
-        if (rawInputMissingSince < 0f)
-        {
-            if (legacyMouseX == 0f)
-                return 0f;
-
-            rawInputMissingSince = Time.unscaledTime;
-        }
-
-        bufferedLegacyMouseX += legacyMouseX;
-        if (Time.unscaledTime - rawInputMissingSince < 0.25f)
-            return 0f;
-
-        WindowsRawMouse.Stop();
-        useValorant = false;
-        Debug.LogWarning("VALORANT horizontal input did not receive mouse counts. Using BackFlash Shooter sensitivity for this session.", this);
-        return bufferedLegacyMouseX;
+        float yaw = useValorant
+            ? ValorantSensitivity.HorizontalDegrees(horizontal, valorantSensitivity)
+            : BackFlashHorizontalSensitivity.FromRawCounts(horizontal, backFlashHorizontalSensitivity);
+        // The two legacy axes have the same gain. Windows positive Y points down.
+        float mouseY = -BackFlashHorizontalSensitivity.FromRawCounts(vertical, sensMouse);
+        return new Vector2(yaw, mouseY);
     }
 
     // Update is called once per frame
@@ -120,12 +139,11 @@ public class CameraMove : MonoBehaviour
     {
 
         //-------MOUSE-------//
-        float mouseX = ReadHorizontalRotation();
-        float mouseY = Input.GetAxisRaw("Mouse Y") * (1f / 60f) * sensMouse;
+        Vector2 mouse = ReadMouseRotation();
 
 
-        yRotation += mouseX;
-        xRotation -= mouseY;
+        yRotation += mouse.x;
+        xRotation -= mouse.y;
 
         xRotation = Mathf.Clamp(xRotation, -90f, 90f);
 

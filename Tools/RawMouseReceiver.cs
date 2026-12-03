@@ -8,21 +8,25 @@ using System.Windows.Forms;
 // /r:System.Windows.Forms.dll /out:Assets/StreamingAssets/BackFlash.RawMouse.exe Tools/RawMouseReceiver.cs
 internal sealed class RawMouseReceiver : NativeWindow, IDisposable
 {
-    private const int CountsOffset = 0;
+    private const int CountsXOffset = 0;
     private const int StateOffset = 4;
-    private const int Receiving = 1;
+    private const int CountsYOffset = 8;
+    private const int ChannelSize = 12;
+    private const int ReceivingBothAxes = 3;
     private const int StopRequested = 2;
     private const int InputMessage = 0x00FF;
     private const uint InputData = 0x10000003;
     private const uint ReceiveInBackground = 0x00000100;
     private const int MouseDataSize = 24;
     private const int RelativeXOffset = 12;
+    private const int RelativeYOffset = 16;
     private static readonly int HeaderSize = 8 + 2 * IntPtr.Size;
 
     private readonly MemoryMappedViewAccessor output;
     private readonly uint gameProcessId;
     private readonly byte[] buffer = new byte[HeaderSize + MouseDataSize];
     private int totalX;
+    private int totalY;
 
     private RawMouseReceiver(MemoryMappedViewAccessor output, uint gameProcessId)
     {
@@ -40,7 +44,7 @@ internal sealed class RawMouseReceiver : NativeWindow, IDisposable
 
         using (Process game = Process.GetProcessById(processId))
         using (MemoryMappedFile mapping = MemoryMappedFile.OpenExisting(args[0]))
-        using (MemoryMappedViewAccessor output = mapping.CreateViewAccessor(0, 8))
+        using (MemoryMappedViewAccessor output = mapping.CreateViewAccessor(0, ChannelSize))
         using (var receiver = new RawMouseReceiver(output, (uint)processId))
         using (var context = new ApplicationContext())
         using (var timer = new Timer { Interval = 100 })
@@ -57,7 +61,7 @@ internal sealed class RawMouseReceiver : NativeWindow, IDisposable
                     context.ExitThread();
             };
             timer.Start();
-            output.Write(StateOffset, Receiving);
+            output.Write(StateOffset, ReceivingBothAxes);
             Application.Run(context);
             return 0;
         }
@@ -85,11 +89,17 @@ internal sealed class RawMouseReceiver : NativeWindow, IDisposable
                 BitConverter.ToUInt32(buffer, 0) == 0 &&
                 (BitConverter.ToUInt16(buffer, HeaderSize) & 1) == 0)
             {
-                int movement = BitConverter.ToInt32(buffer, HeaderSize + RelativeXOffset);
-                if (movement != 0)
+                int movementX = BitConverter.ToInt32(buffer, HeaderSize + RelativeXOffset);
+                int movementY = BitConverter.ToInt32(buffer, HeaderSize + RelativeYOffset);
+                if (movementX != 0)
                 {
-                    totalX = unchecked(totalX + movement);
-                    output.Write(CountsOffset, totalX);
+                    totalX = unchecked(totalX + movementX);
+                    output.Write(CountsXOffset, totalX);
+                }
+                if (movementY != 0)
+                {
+                    totalY = unchecked(totalY + movementY);
+                    output.Write(CountsYOffset, totalY);
                 }
             }
         }

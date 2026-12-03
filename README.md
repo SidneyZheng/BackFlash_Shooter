@@ -6,7 +6,17 @@ A Unity-based FPS trainer focused on aiming and flashbang evasion.
 
 ## Current Version
 
-`v0.0.2` — Early Development
+`v0.0.3` — Early Development
+
+## Screenshots
+
+### Practice Range
+
+![BackFlash Shooter practice range with three targets and the ammunition HUD](docs/images/practice-range.png)
+
+### Settings
+
+![Settings screen with the VALORANT profile selected and horizontal sensitivity set to 0.400](docs/images/settings.png)
 
 ## Features
 
@@ -19,6 +29,8 @@ A Unity-based FPS trainer focused on aiming and flashbang evasion.
 - Random target respawning
 - Collision-aware target placement
 - Automated movement speed testing
+- Main menu and settings screen
+- Adjustable horizontal mouse sensitivity with BackFlash Shooter and VALORANT profiles
 
 ## Controls
 
@@ -37,6 +49,12 @@ A Unity-based FPS trainer focused on aiming and flashbang evasion.
 - Version Control: Git & GitHub
 
 ## Changelog
+
+### v0.0.3 — Game Profiles and Settings
+
+- Added a game profile selector with BackFlash Shooter and VALORANT presets.
+- Added a slider and numeric input for horizontal mouse sensitivity, with values saved per profile.
+- Updated the Settings layout and checked it in Unity Game View at 1920×1080 and 1280×720.
 
 ### v0.0.2 — Shooting System
 
@@ -61,7 +79,8 @@ A Unity-based FPS trainer focused on aiming and flashbang evasion.
 - [x] Shooting system
 - [x] Ammunition and reloading
 - [x] Random target respawning
-- [ ] Main menu
+- [x] Main menu
+- [x] Horizontal sensitivity settings
 - [ ] Sound effects and background music
 - [ ] Flashbang mechanics
 - [ ] In-game settings

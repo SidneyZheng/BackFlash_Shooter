@@ -40,6 +40,7 @@ A Unity-based FPS trainer focused on aiming and flashbang evasion.
 | Mouse | Look around |
 | Left Mouse Button | Shoot |
 | R | Reload |
+| F | Trigger a practice flash |
 
 ## Development Environment
 
@@ -49,6 +50,14 @@ A Unity-based FPS trainer focused on aiming and flashbang evasion.
 - Version Control: Git & GitHub
 
 ## Changelog
+
+### Unreleased
+
+- Added flash-dodge practice with a curved orb, a trail, and a fading whiteout.
+- Added settings for flash flight time and whiteout fade duration.
+- Expanded the practice range with a concrete floor and cover.
+- Added an optional FPS display.
+
 
 ### v0.0.3 — Game Profiles and Settings
 

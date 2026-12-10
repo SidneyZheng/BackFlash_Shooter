@@ -12,5 +12,14 @@ public class GameSceneController : MonoBehaviour
             Cursor.visible = true;
             SceneManager.LoadScene("MainMenu");
         }
+
+#if UNITY_EDITOR
+        if (Input.GetKeyDown(KeyCode.F2))
+        {
+            bool wasLocked = Cursor.lockState == CursorLockMode.Locked;
+            Cursor.lockState = wasLocked ? CursorLockMode.None : CursorLockMode.Locked;
+            Cursor.visible = wasLocked;
+        }
+#endif
     }
 }

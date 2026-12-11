@@ -12,6 +12,8 @@
 
 ## 实况演示
 
+https://github.com/user-attachments/assets/5e0da9eb-5100-414e-8b59-7f312515d9a3
+
 [观看实况演示](docs/videos/backflash-gameplay.mp4) · 32 秒
 
 ## 截图

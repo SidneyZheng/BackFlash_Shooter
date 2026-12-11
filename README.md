@@ -12,6 +12,8 @@ A Unity-based FPS trainer focused on aiming and flashbang evasion.
 
 ## Gameplay Demo
 
+https://github.com/user-attachments/assets/5e0da9eb-5100-414e-8b59-7f312515d9a3
+
 [Watch the gameplay demo](docs/videos/backflash-gameplay.mp4) · 32 seconds
 
 ## Screenshots

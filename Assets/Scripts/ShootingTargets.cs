@@ -14,6 +14,11 @@ public sealed class ShootingTargets : MonoBehaviour
         if (target == null || Array.IndexOf(targets, target) < 0)
             return false;
 
+        AudioSource hitSound = GetComponent<AudioSource>();
+        if (hitSound != null && hitSound.clip != null)
+        {
+            hitSound.PlayOneShot(hitSound.clip);
+        }
         Respawn(target);
         return true;
     }

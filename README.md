@@ -1,5 +1,7 @@
 # BackFlash Shooter
 
+[简体中文](README.zh-CN.md)
+
 A Unity-based FPS trainer focused on aiming and flashbang evasion.
 
 **Developed by Sidney Studio**
@@ -8,7 +10,13 @@ A Unity-based FPS trainer focused on aiming and flashbang evasion.
 
 `v0.0.3` — Early Development
 
+## Gameplay Demo
+
+[Watch the gameplay demo](docs/videos/backflash-gameplay.mp4) · 32 seconds
+
 ## Screenshots
+
+Screenshots from the current development build.
 
 ### Practice Range
 
@@ -16,7 +24,7 @@ A Unity-based FPS trainer focused on aiming and flashbang evasion.
 
 ### Settings
 
-![Settings screen with the VALORANT profile selected and horizontal sensitivity set to 0.400](docs/images/settings.png)
+![Settings screen showing the VALORANT profile, flash flight and fade times, and the FPS toggle](docs/images/settings.png)
 
 ## Features
 
@@ -31,6 +39,9 @@ A Unity-based FPS trainer focused on aiming and flashbang evasion.
 - Automated movement speed testing
 - Main menu and settings screen
 - Adjustable horizontal mouse sensitivity with BackFlash Shooter and VALORANT profiles
+- Flash-dodge practice with four randomized routes from the left and right cover
+- Adjustable flash flight and whiteout fade times, plus an optional FPS display
+- Menu click feedback, a target-hit sound, and practice-range music
 
 ## Controls
 
@@ -41,6 +52,7 @@ A Unity-based FPS trainer focused on aiming and flashbang evasion.
 | Left Mouse Button | Shoot |
 | R | Reload |
 | F | Trigger a practice flash |
+| Esc | Return to the main menu |
 
 ## Development Environment
 
@@ -53,11 +65,11 @@ A Unity-based FPS trainer focused on aiming and flashbang evasion.
 
 ### Unreleased
 
-- Added flash-dodge practice with a curved orb, a trail, and a fading whiteout.
+- Added flash-dodge practice with a curved orb, a trail, and a fading whiteout. Each trigger chooses a left or right start and a high or low burst.
 - Added settings for flash flight time and whiteout fade duration.
 - Expanded the practice range with a concrete floor and cover.
 - Added an optional FPS display.
-
+- Added menu click feedback, a target-hit sound, and practice-range music.
 
 ### v0.0.3 — Game Profiles and Settings
 
@@ -90,8 +102,8 @@ A Unity-based FPS trainer focused on aiming and flashbang evasion.
 - [x] Random target respawning
 - [x] Main menu
 - [x] Horizontal sensitivity settings
-- [ ] Sound effects and background music
-- [ ] Flashbang mechanics
+- [x] Basic sound effects and practice-range music
+- [x] Flash-dodge practice with four routes
 - [ ] In-game settings
 - [ ] Moving targets
 - [ ] Weapon animations

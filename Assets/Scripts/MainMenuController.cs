@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using System.Collections;
 
 public class MainMenuController : MonoBehaviour
 {
@@ -29,8 +30,20 @@ public class MainMenuController : MonoBehaviour
         BackToMainMenu();
     }
 
+    private bool isStartingGame;
+
     public void StartGame()
     {
+        if (isStartingGame)
+            return;
+
+        isStartingGame = true;
+        StartCoroutine(LoadGameAfterClick());
+    }
+
+    private IEnumerator LoadGameAfterClick()
+    {
+        yield return new WaitForSecondsRealtime(0.2f);
         SceneManager.LoadScene("SampleScene");
     }
 

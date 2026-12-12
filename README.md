@@ -8,7 +8,7 @@ A Unity-based FPS trainer focused on aiming and flashbang evasion.
 
 ## Current Version
 
-`v0.0.3` — Early Development
+`v0.0.4` — Early Development
 
 ## Gameplay Demo
 
@@ -65,7 +65,7 @@ Screenshots from the current development build.
 
 ## Changelog
 
-### Unreleased
+### v0.0.4 — Flash-Dodge Practice and Audio
 
 - Added flash-dodge practice with a curved orb, a trail, and a fading whiteout. Each trigger chooses a left or right start and a high or low burst.
 - Added settings for flash flight time and whiteout fade duration.

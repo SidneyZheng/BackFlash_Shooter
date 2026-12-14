@@ -8,6 +8,7 @@ public class FlashTrainingController : MonoBehaviour
 
     private float flashStartTime = float.PositiveInfinity;//Start time of the blank screen
     private float flashCheckTime = float.PositiveInfinity;//Orientation check time
+    private float nextFlashTime;
     private bool useLeftRoute;
     private Transform selectedBurstPoint;
 
@@ -23,18 +24,23 @@ public class FlashTrainingController : MonoBehaviour
     [SerializeField] private Transform leftFlashPoint;
     [SerializeField] private Transform leftLowBurstPoint;
     [SerializeField] private Transform rightLowBurstPoint;
+    [SerializeField, Min(0.1f)] private float minFlashInterval = 4f;
+    [SerializeField, Min(0.1f)] private float maxFlashInterval = 8f;
+
     // Start is called before the first frame update
     void Start()
     {
         flashOrb.gameObject.SetActive(false);
         flightDuration = PlayerPrefs.GetFloat("FlashFlightDuration", flightDuration);
         fadeDuration = PlayerPrefs.GetFloat(FadeDurationKey, fadeDuration);
+        ScheduleNextFlash(Time.unscaledTime);
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.F))
+        float now = Time.unscaledTime;
+        if (flashCheckTime == float.PositiveInfinity && now >= nextFlashTime)
         {
             useLeftRoute = Random.Range(0, 2) == 0;
             bool useLowRoute = Random.Range(0, 2) == 0;
@@ -43,12 +49,12 @@ public class FlashTrainingController : MonoBehaviour
 
             selectedBurstPoint = useLowRoute ? lowPoint : highPoint;
             flashOrb.gameObject.SetActive(true);
-            flashCheckTime = Time.unscaledTime + flightDuration;
+            flashCheckTime = now + flightDuration;
         }
 
         if (flashCheckTime != float.PositiveInfinity)
         {
-            float remaining = flashCheckTime - Time.unscaledTime;//Flash trail duration
+            float remaining = flashCheckTime - now;//Flash trail duration
             float progress = 1f - remaining / flightDuration;//Flash Progress
 
             Vector3 start = (useLeftRoute ? leftFlashSpawn : flashSpawn).position;
@@ -60,7 +66,7 @@ public class FlashTrainingController : MonoBehaviour
             flashOrb.position = Vector3.Lerp(first, second, progress);
         }
 
-        if (Time.unscaledTime >= flashCheckTime)
+        if (now >= flashCheckTime)
         {
             flashCheckTime = float.PositiveInfinity;
 
@@ -69,12 +75,19 @@ public class FlashTrainingController : MonoBehaviour
             float angle = Vector3.Angle(playerCamera.forward, directionToFlash);
             if(angle <= 45)
             {
-                flashStartTime = Time.unscaledTime;
+                flashStartTime = now;
             }
             flashOrb.gameObject.SetActive(false);
+            ScheduleNextFlash(now);
         }
     }
 
+    private void ScheduleNextFlash(float now)
+    {
+        float minimum = Mathf.Max(0.1f, minFlashInterval);
+        float maximum = Mathf.Max(minimum, maxFlashInterval);
+        nextFlashTime = now + Random.Range(minimum, maximum);
+    }
 
     private void OnGUI()
     {

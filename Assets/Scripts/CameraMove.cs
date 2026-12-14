@@ -151,7 +151,7 @@ public class CameraMove : MonoBehaviour
         //rotate camera
         //transform.rotation = Quaternion.Euler(0, yRotation, 0);   Rigid Body Rotation Merged into Fixed
 
-        playerCamera.localRotation = Quaternion.Euler(xRotation, 0, 0);
+        playerCamera.rotation = Quaternion.Euler(xRotation, yRotation, 0f);
         //orientation.rotation = Quaternion.Euler(0, yRotation, 0);
 
 

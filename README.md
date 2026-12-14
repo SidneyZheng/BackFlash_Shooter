@@ -8,17 +8,19 @@ A Unity-based FPS trainer focused on aiming and flashbang evasion.
 
 ## Current Version
 
-`v0.0.4` — Early Development
+Latest release: [v0.0.4](https://github.com/S1dneyJust1n/BackFlash_Shooter/releases/tag/v0.0.4). The features and controls below describe the development build on `main`.
 
-## Gameplay Demo
+On `main`, aim at the three yellow targets and look away before a flash bursts. After each burst, the next flash starts automatically after a random 2–5 second delay.
+
+## Gameplay Demo · v0.0.4
 
 https://github.com/user-attachments/assets/5e0da9eb-5100-414e-8b59-7f312515d9a3
 
-[Watch the gameplay demo](docs/videos/backflash-gameplay.mp4) · 32 seconds
+[Gameplay video file](docs/videos/backflash-gameplay.mp4) · 32 seconds
 
 ## Screenshots
 
-Screenshots from the current development build.
+These screenshots and the video above show the earlier range and ammunition display from the v0.0.4 development cycle.
 
 ### Practice Range
 
@@ -33,16 +35,15 @@ Screenshots from the current development build.
 - First-person movement and camera control
 - Rigidbody-based player movement
 - Raycast-based shooting system
-- Ammunition management and manual reloading
+- Unlimited ammunition for uninterrupted practice
 - Adjustable crosshair size in the Unity Inspector
-- Real-time ammunition and reload status HUD
 - Random target respawning
 - Collision-aware target placement
 - Automated movement speed testing
 - Main menu and settings screen
 - Adjustable horizontal mouse sensitivity with BackFlash Shooter and VALORANT profiles
-- Flash-dodge practice with four randomized routes from the left and right cover
-- Adjustable flash flight and whiteout fade times, plus an optional FPS display
+- Automatic flashes with four routes combining left or right cover with a high or low burst
+- Sliders and numeric input for flash flight time and whiteout fade time, plus an optional FPS display
 - Menu click feedback, a target-hit sound, and practice-range music
 
 ## Controls
@@ -52,9 +53,9 @@ Screenshots from the current development build.
 | W / A / S / D | Move |
 | Mouse | Look around |
 | Left Mouse Button | Shoot |
-| R | Reload |
-| F | Trigger a practice flash |
 | Esc | Return to the main menu |
+
+In the v0.0.4 download, use **F** to trigger a flash and **R** to reload.
 
 ## Development Environment
 
@@ -64,6 +65,13 @@ Screenshots from the current development build.
 - Version Control: Git & GitHub
 
 ## Changelog
+
+### Unreleased
+
+- Added automatic flash timing, refreshed the orb and trail, and enabled numeric input for both flash settings.
+- Switched to unlimited ammunition and updated the HUD.
+- Adjusted horizontal camera rotation and added a music fade when returning to the menu.
+- Connected the side walls and added range markings, weathered plaster, and an afternoon sky.
 
 ### v0.0.4 — Flash-Dodge Practice and Audio
 
@@ -100,14 +108,14 @@ Screenshots from the current development build.
 
 - [x] First-person movement
 - [x] Shooting system
-- [x] Ammunition and reloading
+- [x] Unlimited ammunition
 - [x] Random target respawning
 - [x] Main menu
 - [x] Horizontal sensitivity settings
 - [x] Basic sound effects and practice-range music
-- [x] Flash-dodge practice with four routes
+- [x] Automatic flash-dodge practice with four routes
 - [ ] In-game settings
-- [ ] Moving targets
+- [ ] Keep players outside the target area and hide the flash start points from view
 - [ ] Weapon animations
 
 ## Project Status

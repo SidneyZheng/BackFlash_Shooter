@@ -165,4 +165,26 @@ public class MainMenuController : MonoBehaviour
         PlayerPrefs.SetFloat(FlashTrainingController.FadeDurationKey, seconds);
         flashFadeTimeInput.SetTextWithoutNotify(seconds.ToString("0.00"));
     }
+
+    public void OnFlashFlightTimeInputEnded(string text)
+    {
+        if (float.TryParse(text, out float seconds) &&
+            !float.IsNaN(seconds) && !float.IsInfinity(seconds))
+        {
+            flashFlightTimeSlider.SetValueWithoutNotify(seconds);
+        }
+
+        OnFlashFlightTimeChanged(flashFlightTimeSlider.value);
+    }
+
+    public void OnFlashFadeTimeInputEnded(string text)
+    {
+        if (float.TryParse(text, out float seconds) &&
+            !float.IsNaN(seconds) && !float.IsInfinity(seconds))
+        {
+            flashFadeTimeSlider.SetValueWithoutNotify(seconds);
+        }
+
+        OnFlashFadeTimeChanged(flashFadeTimeSlider.value);
+    }
 }

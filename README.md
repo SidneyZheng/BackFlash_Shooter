@@ -1,77 +1,62 @@
 # BackFlash Shooter
 
-[简体中文](README.zh-CN.md)
+**English** · [简体中文](README.zh-CN.md)
 
-A Unity-based FPS trainer focused on aiming and flashbang evasion.
+**v1.0.0** · Windows · Unity · Sidney Studio
 
-**Developed by Sidney Studio**
+A single-player FPS trainer that pairs aiming with flash evasion. Three yellow targets stay in play. Hit one and it reappears somewhere else. When a red orb curves around a wall, turn away before it bursts, then turn back and find your next target.
 
-## Current Version
+## Gameplay demo
 
-Latest release: [v0.0.4](https://github.com/S1dneyJust1n/BackFlash_Shooter/releases/tag/v0.0.4). The features and controls below describe the development build on `main`.
+**Flash warning** — The video and game contain brief full-screen white flashes.
 
-On `main`, aim at the three yellow targets and look away before a flash bursts. After each burst, the next flash starts automatically after a random 2–5 second delay.
+https://github.com/user-attachments/assets/52ed1a09-8047-4126-a968-7a9e5521dcd9
 
-## Gameplay Demo · v0.0.4
+[Watch or download the demo](docs/videos/backflash-gameplay.mp4?raw=true) · 47 seconds · 1080p · 60 FPS · Game audio
 
-https://github.com/user-attachments/assets/5e0da9eb-5100-414e-8b59-7f312515d9a3
+## Getting started
 
-[Gameplay video file](docs/videos/backflash-gameplay.mp4) · 32 seconds
+Choose a Windows build from [Releases](https://github.com/SidneyZheng/BackFlash_Shooter/releases), extract the entire archive and run **BackFlash Shooter.exe**. Select **Start Game** to enter the range.
 
-## Screenshots
-
-These screenshots and the video above show the earlier range and ammunition display from the v0.0.4 development cycle.
-
-### Practice Range
-
-![BackFlash Shooter practice range with three targets and the ammunition HUD](docs/images/practice-range.png)
-
-### Settings
-
-![Settings screen showing the VALORANT profile, flash flight and fade times, and the FPS toggle](docs/images/settings.png)
-
-## Features
-
-- First-person movement and camera control
-- Rigidbody-based player movement
-- Raycast-based shooting system
-- Unlimited ammunition for uninterrupted practice
-- Adjustable crosshair size in the Unity Inspector
-- Random target respawning
-- Collision-aware target placement
-- Automated movement speed testing
-- Main menu and settings screen
-- Adjustable horizontal mouse sensitivity with BackFlash Shooter and VALORANT profiles
-- Automatic flashes with four routes combining left or right cover with a high or low burst
-- Sliders and numeric input for flash flight time and whiteout fade time, plus an optional FPS display
-- Menu click feedback, a target-hit sound, and practice-range music
-
-## Controls
-
-| Input | Action |
-|---|---|
+| Input | v1.0.0 action |
+| --- | --- |
 | W / A / S / D | Move |
 | Mouse | Look around |
-| Left Mouse Button | Shoot |
-| Esc | Return to the main menu |
+| Left mouse button | Shoot with unlimited ammo |
+| Esc | Return to the main menu as the music fades out |
 
-In the v0.0.4 download, use **F** to trigger a flash and **R** to reload.
+Flashes launch automatically. Each orb starts behind the left or right wall and bursts high or low, giving four possible routes. After each burst, the game waits **2–5 seconds** before launching the next orb. If you are still looking toward it when it bursts, the screen briefly turns white.
 
-## Development Environment
+## Practice settings
 
-- Engine: Unity 2022.3.58f1c1
-- Language: C#
-- Platform: Windows
-- Version Control: Git & GitHub
+To get a better look at the curve, increase **Flash Speed(Time)**. This value measures flight time in seconds, so a higher value gives you more time to turn away.
+
+![Settings showing the game profile, sensitivity, flash timing and FPS toggle](docs/images/settings.png)
+
+| Setting | What it changes |
+| --- | --- |
+| Game Profile | Switch between BackFlash Shooter and VALORANT sensitivity profiles |
+| Horizontal Sensitivity | Adjust horizontal mouse sensitivity separately for each profile |
+| Flash Speed(Time) | Seconds from launch to burst |
+| Flash Duration | Seconds for the whiteout to fade |
+| Show FPS | Show or hide the frame rate |
+
+Use the sliders or enter numbers directly for sensitivity and both flash timings.
+
+## Run from source
+
+Open the repository root in Unity Hub with **Unity 2022.3.58f1c1**. Open **MainMenu** and press Play. For a Windows build, include **MainMenu** first and **SampleScene** second in Build Settings.
+
+The C# scripts use Rigidbody movement, raycast shooting and collision checks for target placement. Crosshair size is adjustable in the Inspector. The project includes automated movement speed regression tests.
 
 ## Changelog
 
-### Unreleased
+### v1.0.0 — Automatic flashes and range update
 
-- Added automatic flash timing, refreshed the orb and trail, and enabled numeric input for both flash settings.
-- Switched to unlimited ammunition and updated the HUD.
-- Adjusted horizontal camera rotation and added a music fade when returning to the menu.
-- Connected the side walls and added range markings, weathered plaster, and an afternoon sky.
+- Automated flash timing, refined the red orb and trail, and added numeric input for both flash settings.
+- Switched to unlimited ammo, updated the HUD and added a muzzle flash and hit marker.
+- Adjusted horizontal camera movement and added a music fade when returning to the menu.
+- Updated wall materials, caps, signage and sky. Added cones and invisible boundaries to keep players outside the target area.
 
 ### v0.0.4 — Flash-Dodge Practice and Audio
 
@@ -104,20 +89,10 @@ In the v0.0.4 download, use **F** to trigger a flash and **R** to reload.
 - Added automated movement speed testing.
 - Created the initial Windows build.
 
+[Download v0.0.4](https://github.com/SidneyZheng/BackFlash_Shooter/releases/tag/v0.0.4) · This older build uses **F** to trigger a flash and **R** to reload.
+
 ## Roadmap
 
-- [x] First-person movement
-- [x] Shooting system
-- [x] Unlimited ammunition
-- [x] Random target respawning
-- [x] Main menu
-- [x] Horizontal sensitivity settings
-- [x] Basic sound effects and practice-range music
-- [x] Automatic flash-dodge practice with four routes
-- [ ] In-game settings
-- [ ] Keep players outside the target area and hide the flash start points from view
-- [ ] Weapon animations
-
-## Project Status
-
-This project is currently under active development as an independent game development and learning project.
+- Track score, accuracy and flash evasion rate.
+- Improve target placement and menu interactions.
+- Add sounds for shooting and target pops.

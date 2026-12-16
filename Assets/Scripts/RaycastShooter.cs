@@ -16,11 +16,14 @@ public sealed class RaycastShooter : MonoBehaviour
     // [SerializeField, Min(0f)] private float reloadDuration = 1.5f;
     [SerializeField] private ShootingTargets targets;
     [SerializeField, Range(0.3f, 2f)] private float crosshairScale = 0.5f;
+    [SerializeField] private ParticleSystem muzzleFlash;
+    [SerializeField] private float hitMarkerDuration = 0.12f;
 
     private Camera aimCamera;
     private Transform shooterRoot;
     private bool shotRequested;
     private float nextShotTime;
+    private float hitMarkerStartTime = float.PositiveInfinity;
     //完成
     // private int ammoInMagazine;
     // private bool isReloading;
@@ -85,6 +88,7 @@ public sealed class RaycastShooter : MonoBehaviour
             return;
 
         nextShotTime = now + 1f / shotsPerSecond;
+        muzzleFlash.Play();
         // Use the viewport centre for aim and the camera position for range.
         Ray ray = aimCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
         ray.origin = aimCamera.transform.position;
@@ -102,8 +106,10 @@ public sealed class RaycastShooter : MonoBehaviour
         }
 
         if (closest.collider is SphereCollider target && targets != null && targets.HandleHit(target))
-            Debug.Log($"Hit {target.name} | Distance: {closest.distance:F2} | Point: {closest.point.ToString("F2")}", target);
+            hitMarkerStartTime = Time.unscaledTime;
+        //  Debug.Log($"Hit {target.name} | Distance: {closest.distance:F2} | Point: {closest.point.ToString("F2")}", target);
     }
+
 
     private void OnGUI()
     {
@@ -134,6 +140,26 @@ public sealed class RaycastShooter : MonoBehaviour
     GUI.Box(new Rect(viewport.xMax - 156f, Screen.height - viewport.yMin - 66f, 144f, 54f),
     $"Ammo  {ammoInMagazine} / {magazineCapacity}\n{status}");
         */
+
+        float elapsed = Time.unscaledTime - hitMarkerStartTime;
+
+        if (elapsed >= 0f && elapsed < hitMarkerDuration)
+        {
+            float alpha = 1f - elapsed / hitMarkerDuration;
+            GUI.color = new Color(1f, 1f, 1f, alpha);
+
+            Matrix4x4 previousMatrix = GUI.matrix;
+
+            GUIUtility.RotateAroundPivot(45f, center);
+
+            GUI.DrawTexture(new Rect(center.x - 14f, center.y - 1f, 7f, 2f), pixel);
+            GUI.DrawTexture(new Rect(center.x + 7f, center.y - 1f, 7f, 2f), pixel);
+            GUI.DrawTexture(new Rect(center.x - 1f, center.y - 14f, 2f, 7f), pixel);
+            GUI.DrawTexture(new Rect(center.x - 1f, center.y + 7f, 2f, 7f), pixel);
+
+            GUI.matrix = previousMatrix;
+            GUI.color = previousColor;
+        }
 
         GUI.Box(new Rect(viewport.xMax - 156f, Screen.height - viewport.yMin - 48f, 144f, 36f),
             "Ammo ∞\nR is on vacation.");

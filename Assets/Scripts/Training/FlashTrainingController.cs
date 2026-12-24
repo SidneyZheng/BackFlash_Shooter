@@ -26,6 +26,7 @@ public class FlashTrainingController : MonoBehaviour
     [SerializeField] private Transform rightLowBurstPoint;
     [SerializeField, Min(0.1f)] private float minFlashInterval = 4f;
     [SerializeField, Min(0.1f)] private float maxFlashInterval = 8f;
+    [SerializeField] private TrainingStats trainingStats;
 
     // Start is called before the first frame update
     void Start()
@@ -77,6 +78,8 @@ public class FlashTrainingController : MonoBehaviour
             {
                 flashStartTime = now;
             }
+
+            trainingStats.RecordFlash(angle>45);
             flashOrb.gameObject.SetActive(false);
             ScheduleNextFlash(now);
         }

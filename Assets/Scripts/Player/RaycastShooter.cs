@@ -18,6 +18,7 @@ public sealed class RaycastShooter : MonoBehaviour
     [SerializeField, Range(0.3f, 2f)] private float crosshairScale = 0.5f;
     [SerializeField] private ParticleSystem muzzleFlash;
     [SerializeField] private float hitMarkerDuration = 0.12f;
+    [SerializeField] private TrainingStats trainingStats;
 
     private Camera aimCamera;
     private Transform shooterRoot;
@@ -86,7 +87,7 @@ public sealed class RaycastShooter : MonoBehaviour
         // ammoInMagazine--;
         if (now < nextShotTime)
             return;
-
+        bool isHit = false;
         nextShotTime = now + 1f / shotsPerSecond;
         muzzleFlash.Play();
         // Use the viewport centre for aim and the camera position for range.
@@ -104,9 +105,14 @@ public sealed class RaycastShooter : MonoBehaviour
             if (closest.collider == null || hit.distance < closest.distance)
                 closest = hit;
         }
-
+        
         if (closest.collider is SphereCollider target && targets != null && targets.HandleHit(target))
+        {
+            isHit = true;
             hitMarkerStartTime = Time.unscaledTime;
+        }
+        trainingStats.RecordShot(isHit);
+        
         //  Debug.Log($"Hit {target.name} | Distance: {closest.distance:F2} | Point: {closest.point.ToString("F2")}", target);
     }
 
@@ -162,7 +168,7 @@ public sealed class RaycastShooter : MonoBehaviour
         }
 
         GUI.Box(new Rect(viewport.xMax - 156f, Screen.height - viewport.yMin - 48f, 144f, 36f),
-            "Ammo ∞\nR is on vacation.");
+            "Ammo ∞");
 
     GUI.color = previousColor;
     }

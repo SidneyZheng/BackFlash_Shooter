@@ -7,6 +7,7 @@ public class GameSceneController : MonoBehaviour
 {
     [SerializeField] private AudioSource gameplayMusic;
     [SerializeField] private float musicFadeDuration = 0.3f;
+    [SerializeField] private TrainingStats trainingStats;
 
     private bool returningToMenu;
 
@@ -20,6 +21,10 @@ public class GameSceneController : MonoBehaviour
             returningToMenu = true;
             StartCoroutine(FadeMusicAndReturnToMenu());
             return;
+        }
+        if(Input.GetKeyDown(KeyCode.R))
+        {
+            trainingStats.ResetStats();
         }
 
 #if UNITY_EDITOR

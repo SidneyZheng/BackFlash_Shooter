@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Bundled TextMesh Pro shaders are third-party assets.
+"Assets/TextMesh Pro/Shaders/**" linguist-vendored=true

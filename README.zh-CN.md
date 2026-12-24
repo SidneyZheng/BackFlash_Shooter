@@ -2,27 +2,43 @@
 
 [English](README.md) · **简体中文**
 
-**v1.0.0** · Windows · Unity · Sidney Studio
+**v1.1.0** · Windows x64 · Unity 2022.3 LTS · C# · Sidney Studio
 
-一款把瞄准和背闪放在同一轮练习里的单机游戏。场上有三个黄色靶球，每击中一个，它就换个位置。看到红色光球从墙边飞出时，在它爆开前转开视角，再转回来找下一个目标。
+在同一轮训练里练习瞄准和背闪。击中黄色靶球后，它会换个位置。看到红色光球从墙边飞出时，在它爆开前转开视角，再回头寻找下一个目标。画面实时显示得分、射击次数、命中次数、命中率和背闪成功率。
 
-## 实况演示
+**[观看 v1.1.0 实机演示](docs/videos/backflash-gameplay.mp4?raw=true)** · 26 秒 · 1080p · 60 FPS · 游戏原声
 
 **闪光提示**　视频和游戏中会出现短暂的全屏白光。
 
-https://github.com/user-attachments/assets/52ed1a09-8047-4126-a968-7a9e5521dcd9
+[![训练成绩为 2500 分，射击 23 次、命中 21 次，背闪成功率 66.67%](docs/images/training-stats.png)](docs/videos/backflash-gameplay.mp4?raw=true)
 
-[查看或下载实况视频](docs/videos/backflash-gameplay.mp4?raw=true) · 47 秒 · 1080p · 60 FPS · 游戏原声
+## 计分规则
+
+| 操作 | 得分 | 统计方式 |
+| --- | ---: | --- |
+| 击中黄色靶球 | +100 | 命中率 = 命中次数 ÷ 射击次数 |
+| 成功背闪 | +200 | 背闪成功率 = 成功背闪次数 ÷ 已爆开的闪光次数 |
+
+闪光爆开时，视线与光球方向的夹角需**大于 45°** 才算成功背闪。两项百分比初始均为零。按 **R** 可在靶场内清空得分和统计数据。
+
+<details>
+<summary>主菜单与训练场</summary>
+
+![主菜单](docs/images/main-menu.png)
+![训练开始时的靶场](docs/images/practice-range.png)
+
+</details>
 
 ## 开始练习
 
 从 [Releases](https://github.com/SidneyZheng/BackFlash_Shooter/releases) 选择 Windows 版本，完整解压后运行 **BackFlash Shooter.exe**。点击 **Start Game** 进入训练场。
 
-| 输入 | v1.0.0 操作 |
+| 输入 | v1.1.0 操作 |
 | --- | --- |
 | W / A / S / D | 移动 |
 | 鼠标 | 转动视角 |
 | 鼠标左键 | 射击，弹药无限 |
+| R | 重置训练数据 |
 | Esc | 返回主菜单，靶场音乐渐弱 |
 
 闪光自动从左侧或右侧掩体后飞出，随机选择高位或低位爆点，共四条路线。每次爆开后，系统等待 **2–5 秒** 再发出下一颗。如果爆开时仍看向光球，画面会短暂变白。
@@ -49,7 +65,15 @@ https://github.com/user-attachments/assets/52ed1a09-8047-4126-a968-7a9e5521dcd9
 
 项目使用 C#。玩家通过刚体移动，射击采用射线检测，靶球刷新前会检查新位置是否被占用。准星大小可在 Inspector 中调整。项目包含移动速度回归测试。
 
+[TrainingStats](Assets/Scripts/Training/TrainingStats.cs) 记录训练次数并计算得分和百分比。[TrainingHUD](Assets/Scripts/UI/TrainingHUD.cs) 订阅 C# 事件 `OnStatsChanged`，在射击、闪光判定或重置后刷新显示。
+
 ## 更新日志
+
+### v1.1.0 · 训练统计
+
+- 新增实时得分、射击次数、命中次数、命中率和背闪成功率。
+- 支持按 **R** 原地重置训练数据，并在界面上显示按键提示。
+- 按职责整理脚本，使用事件驱动 HUD 刷新。
 
 ### v1.0.0 · 自动背闪与训练场更新
 
@@ -87,6 +111,5 @@ https://github.com/user-attachments/assets/52ed1a09-8047-4126-a968-7a9e5521dcd9
 
 ## 后续计划
 
-- 记录得分、命中率和背闪成功率。
 - 优化靶球刷新位置和界面交互。
 - 补充射击音效和靶球破碎音效。

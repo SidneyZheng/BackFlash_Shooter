@@ -6,11 +6,11 @@
 
 Practice aim and flash dodging in the same round. Shoot the three yellow targets, turn away when a red orb bursts, then reacquire your next target. The HUD tracks your score, shots, hits, accuracy and dodge rate as you play.
 
-**[Watch the v1.1.0 demo](docs/videos/backflash-gameplay.mp4?raw=true)** · 26 seconds · 1080p · 60 FPS · Game audio
+**Watch the v1.1.0 demo** · 26 seconds · 1080p · 60 FPS · Game audio
 
 **Flash warning** — The demo and game contain brief full-screen white flashes.
 
-[![Training HUD showing 2,500 points, 21 hits in 23 shots and a 66.67% dodge rate](docs/images/training-stats.png)](docs/videos/backflash-gameplay.mp4?raw=true)
+https://github.com/user-attachments/assets/7b6abb04-dcbe-41c9-baba-d7e1294418c9
 
 ## Scoring
 

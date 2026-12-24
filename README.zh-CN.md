@@ -6,11 +6,11 @@
 
 在同一轮训练里练习瞄准和背闪。击中黄色靶球后，它会换个位置。看到红色光球从墙边飞出时，在它爆开前转开视角，再回头寻找下一个目标。画面实时显示得分、射击次数、命中次数、命中率和背闪成功率。
 
-**[观看 v1.1.0 实机演示](docs/videos/backflash-gameplay.mp4?raw=true)** · 26 秒 · 1080p · 60 FPS · 游戏原声
+**观看 v1.1.0 实机演示** · 26 秒 · 1080p · 60 FPS · 游戏原声
 
 **闪光提示**　视频和游戏中会出现短暂的全屏白光。
 
-[![训练成绩为 2500 分，射击 23 次、命中 21 次，背闪成功率 66.67%](docs/images/training-stats.png)](docs/videos/backflash-gameplay.mp4?raw=true)
+https://github.com/user-attachments/assets/7b6abb04-dcbe-41c9-baba-d7e1294418c9
 
 ## 计分规则
 

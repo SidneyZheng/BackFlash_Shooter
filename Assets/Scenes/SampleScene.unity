@@ -9506,9 +9506,13 @@ MonoBehaviour:
   - {fileID: 506487700}
   - {fileID: 1018334404}
   spawnBounds:
-    m_Center: {x: 0, y: 2.6, z: 1}
-    m_Extent: {x: 3.5, y: 1, z: 2.5}
+    m_Center: {x: 0, y: 2.6, z: 4.5}
+    m_Extent: {x: 3.5, y: 1, z: 6}
   spawnPadding: 0.05
+  playerCamera: {fileID: 963194228}
+  minSpawnAngle: 1
+  nearHalfWidth: 2.5
+  farHalfWidth: 5.5
 --- !u!82 &2075940303
 AudioSource:
   m_ObjectHideFlags: 0

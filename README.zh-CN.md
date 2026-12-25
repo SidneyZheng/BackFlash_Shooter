@@ -2,7 +2,7 @@
 
 [English](README.md) · **简体中文**
 
-**v1.1.0** · Windows x64 · Unity 2022.3 LTS · C# · Sidney Studio
+**v1.2.0** · Windows x64 · Unity 2022.3 LTS · C# · Sidney Studio
 
 在同一轮训练里练习瞄准和背闪。击中黄色靶球后，它会换个位置。看到红色光球从墙边飞出时，在它爆开前转开视角，再回头寻找下一个目标。画面实时显示得分、射击次数、命中次数、命中率和背闪成功率。
 
@@ -33,7 +33,7 @@ https://github.com/user-attachments/assets/7b6abb04-dcbe-41c9-baba-d7e1294418c9
 
 从 [Releases](https://github.com/SidneyZheng/BackFlash_Shooter/releases) 选择 Windows 版本，完整解压后运行 **BackFlash Shooter.exe**。点击 **Start Game** 进入训练场。
 
-| 输入 | v1.1.0 操作 |
+| 输入 | 操作 |
 | --- | --- |
 | W / A / S / D | 移动 |
 | 鼠标 | 转动视角 |
@@ -68,6 +68,12 @@ https://github.com/user-attachments/assets/7b6abb04-dcbe-41c9-baba-d7e1294418c9
 [TrainingStats](Assets/Scripts/Training/TrainingStats.cs) 记录训练次数并计算得分和百分比。[TrainingHUD](Assets/Scripts/UI/TrainingHUD.cs) 订阅 C# 事件 `OnStatsChanged`，在射击、闪光判定或重置后刷新显示。
 
 ## 更新日志
+
+### v1.2.0 · 扩大靶球刷新范围
+
+- 刷新区域纵深从 5 米增加到 12 米，越远的靶球越可能出现在两侧。
+- 刷新时检查相机看向各靶球的最小夹角，减少靶球相互遮挡。
+- 在 Unity 中选中 **Shooting Targets**，即可在 Scene 视图中查看梯形刷新区域。
 
 ### v1.1.0 · 训练统计
 
@@ -111,5 +117,5 @@ https://github.com/user-attachments/assets/7b6abb04-dcbe-41c9-baba-d7e1294418c9
 
 ## 后续计划
 
-- 优化靶球刷新位置和界面交互。
+- 支持在本地保存和查看训练记录。
 - 补充射击音效和靶球破碎音效。

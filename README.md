@@ -2,7 +2,7 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-**v1.1.0** · Windows x64 · Unity 2022.3 LTS · C# · Sidney Studio
+**v1.2.0** · Windows x64 · Unity 2022.3 LTS · C# · Sidney Studio
 
 Practice aim and flash dodging in the same round. Shoot the three yellow targets, turn away when a red orb bursts, then reacquire your next target. The HUD tracks your score, shots, hits, accuracy and dodge rate as you play.
 
@@ -33,7 +33,7 @@ At the instant of the burst, look **more than 45°** away from the orb. Both per
 
 Choose a Windows build from [Releases](https://github.com/SidneyZheng/BackFlash_Shooter/releases), extract the entire archive and run **BackFlash Shooter.exe**. Select **Start Game** to enter the range.
 
-| Input | v1.1.0 action |
+| Input | Action |
 | --- | --- |
 | W / A / S / D | Move |
 | Mouse | Look around |
@@ -68,6 +68,12 @@ The C# scripts use Rigidbody movement, raycast shooting and collision checks for
 [TrainingStats](Assets/Scripts/Training/TrainingStats.cs) stores the counters and calculates the score and percentages. [TrainingHUD](Assets/Scripts/UI/TrainingHUD.cs) subscribes to the C# event `OnStatsChanged` and refreshes after a shot, flash or reset.
 
 ## Changelog
+
+### v1.2.0 · Expanded target range
+
+- Extended the spawn area from 5 to 12 metres deep. Targets can now appear farther to either side at longer distances.
+- Added a minimum angle between targets as seen from the camera to reduce visual overlap.
+- Select **Shooting Targets** in the Unity Scene view to see the new trapezoidal spawn area.
 
 ### v1.1.0 · Training statistics
 
@@ -117,5 +123,5 @@ The C# scripts use Rigidbody movement, raycast shooting and collision checks for
 
 ## Roadmap
 
-- Improve target placement and menu interactions.
+- Add local training history.
 - Add sounds for shooting and target pops.
